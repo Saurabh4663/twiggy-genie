@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Twiggy • Genie</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong><i>✦</i> twiggy</strong><span class="tag">GENIE</span
+      ><button id="account">Set preferences</button>
+    </header>
+    <main>
+      <section>
+        <div id="scroll">
+          <div id="welcome">
+            <svg
+              viewBox="0 0 290 155"
+              width="245"
+              role="img"
+              aria-label="A steaming bowl of noodles"
+            >
+              <g
+                stroke="#193d32"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M83 81L219 11M114 85L237 28" fill="none" />
+                <path
+                  fill="#91b866"
+                  d="M71 87Q32 58 67 53Q76 27 96 61Q120 37 117 85Z"
+                />
+                <path fill="#fff7de" d="M135 82C138 2 227 45 194 87Z" />
+                <circle cx="168" cy="65" r="15" fill="#ffb637" />
+                <path
+                  d="M83 88Q89 40 128 67T174 85M97 88Q108 57 138 86"
+                  fill="#ffca53"
+                />
+                <path
+                  fill="#ff7544"
+                  d="M49 83H223Q212 142 136 142Q62 142 49 83Z"
+                />
+                <path d="M58 102H214M111 140V147H163V140" fill="#fff7de" />
+                <path
+                  d="M115 114Q122 121 129 114M148 114Q155 121 162 114M135 123Q139 128 144 123"
+                  fill="none"
+                  stroke-width="3"
+                />
+                <path
+                  d="M107 41C96 31 120 26 109 13M133 39Q124 31 136 21"
+                  fill="none"
+                  stroke="#799888"
+                />
+              </g>
+              <path
+                fill="#ed612f"
+                d="M35 16Q36 35 53 36Q36 37 35 55Q34 37 17 36Q34 35 35 16M250 69Q251 83 264 84Q251 85 250 99Q249 85 236 84Q249 83 250 69"
+              />
+            </svg>
+            <h1>What’s cooking?</h1>
+            <p>
+              Tell Genie what you’re craving, your budget or how soon you want
+              it.
+            </p>
+            <div class="suggest">
+              <button>Spicy veg under ₹300 in 30 min</button
+              ><button>Suggest a meal</button
+              ><button>Order a mild dinner</button><button>My usual</button>
+            </div>
+          </div>
+          <div id="messages" aria-live="polite"></div>
+        </div>
+        <form id="composer">
+          <input
+            id="prompt"
+            placeholder="Ask Genie for a dish…"
+            maxlength="600"
+            required
+            autocomplete="off"
+            aria-label="Message Genie"
+          /><button type="button" id="mic" title="Speak" aria-label="Speak">
+            🎙</button
+          ><button class="primary" aria-label="Send">↑</button>
+        </form>
+        <footer>
+          Simulated orders · Check allergen labels with the kitchen.
+          <button id="sound">Voice off</button>
+        </footer>
+      </section>
+      <aside>
+        <div class="row">
+          <h2>Your cart</h2>
+          <button id="clear">Clear</button>
+        </div>
+        <div id="basket"></div>
+        <div class="row"><b>Total</b><b id="total">₹0</b></div>
+        <button class="primary wide" id="preview" disabled>
+          Review order →
+        </button>
+        <div id="preferences"></div>
+        <div id="tracking"></div>
+        <button id="browse">Browse restaurants →</button>
+      </aside>
+    </main>
+    <dialog id="settings">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Make it yours</h2>
+      <form id="profile">
+        <label
+          >City<select name="city">
+            <option>Bengaluru</option>
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Pune</option>
+            <option>Hyderabad</option>
+            <option>Chennai</option>
+          </select></label
+        >
+        <label
+          >Delivery address<input name="address" placeholder="City centre"
+        /></label>
+        <div class="row">
+          <label
+            >Diet<select name="diet">
+              <option value="veg">Vegetarian</option>
+              <option value="nonveg">Non-veg</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="jain">Jain</option>
+            </select></label
+          >
+          <label
+            >Limit (₹)<input
+              type="number"
+              name="budget"
+              min="1"
+              max="100000"
+              value="500"
+              required
+          /></label>
+        </div>
+        <label
+          >Allergens, comma separated<input
+            name="allergens"
+            placeholder="peanut, dairy, tree_nut"
+        /></label>
+        <details>
+          <summary>Delivery coordinates for ETA</summary>
+          <input
+            name="lat"
+            type="number"
+            step="any"
+            placeholder="Latitude"
+          /><input
+            name="lng"
+            type="number"
+            step="any"
+            placeholder="Longitude"
+          />
+        </details>
+        <button class="primary wide" id="save">
+          Save preferences & clear cart
+        </button>
+        <details>
+          <summary>Sign up or log in</summary>
+          <input name="email" type="email" placeholder="Email" /><input
+            name="password"
+            type="password"
+            placeholder="Password · 10+ characters"
+          /><button value="signup">Create account</button
+          ><button value="login">Log in</button>
+        </details>
+      </form>
+      <button id="logout">Sign out</button>
+      <p id="error"></p>
+    </dialog>
+    <dialog id="catalog">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Nearby kitchens</h2>
+      <input id="filter" placeholder="Filter dishes or kitchens" />
+      <div id="menus"></div>
+    </dialog>
+  </body>
+</html>
