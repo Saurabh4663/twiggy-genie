@@ -209,7 +209,7 @@ export function respond(uid, text, call) {
   const args = {
     ...f,
     query: food || restaurant?.name,
-    cuisine: food ? undefined : cuisine,
+    cuisine,
     max_price: edit ? remaining / n : remaining,
   };
   let results = call("search_restaurants", args).restaurants;
@@ -220,6 +220,8 @@ export function respond(uid, text, call) {
         (!restaurant || r.id === restaurant.id) && (!owner || owner === r.id),
     )
     .flatMap((r) => r.dishes)
+    // Search also matches kitchen names. A dish request must match the item.
+    .filter((d) => !food || d.name.toLowerCase().includes(food))
     .filter((d) => !edit || d.id !== item.id);
   const hour = Number(
     new Date().toLocaleString("en-GB", {

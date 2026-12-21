@@ -1,0 +1,93 @@
+name: Twiggy daily regression coverage
+on:
+  schedule:
+    - cron: "30 4,8 22-25 12 *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/daily.yml", "coverage.mjs"]
+
+permissions:
+  contents: read
+concurrency:
+  group: twiggy-daily
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    outputs:
+      topic: ${{ steps.select.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: select
+        name: Pick a missing suite within the India competition window
+        shell: bash
+        run: |
+          topic=''
+          if [[ "$GITHUB_EVENT_NAME" != push ]]; then
+            case "$(TZ=Asia/Kolkata date +%F)" in
+              2026-12-22) topic=availability ;;
+              2026-12-23) topic=cart-integrity ;;
+              2026-12-24) topic=allergens ;;
+              2026-12-25) topic=confirmation ;;
+            esac
+          fi
+          if [[ -n "$topic" && ! -e "regression/$topic.json" ]]; then
+            echo "topic=$topic" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit
+      - name: Test current baseline and candidate
+        env:
+          TOPIC: ${{ steps.select.outputs.topic }}
+        run: |
+          if [[ -n "$TOPIC" ]]; then
+            node coverage.mjs "$TOPIC"
+          else
+            node coverage.mjs check-all
+          fi
+          npm test
+          npm run eval
+      - name: Exercise the public MCP endpoint
+        run: node smoke.mjs https://twiggy-genie-4663.onrender.com
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.topic != '' && github.event.repository.private == false
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      TOPIC: ${{ needs.verify.outputs.topic }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Reproduce validated fixtures on the same revision
+        run: |
+          npm ci --ignore-scripts --no-audit
+          node coverage.mjs "$TOPIC"
+          git add -- "regression/$TOPIC.json"
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Generate verified $TOPIC regression cases from the Twiggy catalogue"
+      - name: Publish only a fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          case "$(TZ=Asia/Kolkata date +%F):$TOPIC" in
+            2026-12-22:availability|2026-12-23:cart-integrity|2026-12-24:allergens|2026-12-25:confirmation) ;;
+            *) exit 1 ;;
+          esac
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main
+          echo "Published $TOPIC at $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

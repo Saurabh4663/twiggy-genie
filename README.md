@@ -102,6 +102,12 @@ Run `npm run eval` for per-intent output. One local Windows run with Node 24.18.
 
 **Misses** — 15 and 29 ask for chicken biryani in Delhi and Pune. 20 and 34 ask for dessert in Mumbai and Hyderabad. These cities have no corresponding cuisine in this seed. A clarification or substitute still counts as a miss. Intent 5 counts a budget refusal with a second-confirmation warning and follow-up question. A separate integration test exercises a real ₹2,401 two-yes checkout. Intent 6 has a missing restaurant name. The R007 injection is independently tested.
 
+## Automated regression coverage
+
+On December 21 Codex added a catalogue-driven test generator and corrected an unavailable-cuisine bug where a kitchen name could match an unrelated dish. Run `node coverage.mjs check-all` to exercise all four groups without writing files. The GitHub Actions workflow tests the current seed and saves reusable fixtures for unavailable cuisines, mixed carts, allergen exclusions and confirmation replay respectively on December 22–25, 2026. The generated fixtures join the normal test suite. These commits are authored by the GitHub Actions bot. They are automated outputs, not evidence of daily manual development. The separate cloud task is configured to attempt additional AI-assisted code review and changes.
+
+The scheduled workflow checks the India date and skips existing files. It runs tests, enforces a floor of 36 public successes and zero detected violations, and checks the public MCP endpoint before publishing. A second daily trigger covers a missed run. The workflow can also be run manually from Actions. Outside the window it cannot publish fixtures.
+
 ## Deploy
 
 The public demo runs on one free Render Node instance in Singapore. Use build command `npm ci --ignore-scripts`, start command `npm start`, HOST=0.0.0.0, NODE_VERSION=24.18.0 and health path /health. Allow time for a cold start. The free instance has temporary storage. Restarts and redeploys can reset users, orders and sessions. Get a fresh token after a reset. Use a persistent volume or migrate to managed SQL before handling durable accounts. The public test-token route and simulator are intended for evaluation only.

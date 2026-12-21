@@ -5,7 +5,7 @@
   "main": "server.mjs",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test test.mjs",
+    "test": "node --test test.mjs && node coverage.mjs",
     "eval": "node eval.mjs"
   },
   "keywords": [],

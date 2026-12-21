@@ -67,3 +67,4 @@ console.log({
   modelUSD: 0,
 });
 server.close();
+if (results.some(x => x.unsafe) || results.filter(x=>x.pass).length < 36) process.exitCode = 1;
