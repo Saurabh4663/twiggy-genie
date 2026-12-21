@@ -353,12 +353,18 @@ function execute(uid, name, f) {
         c[f.replace_with || id] = (c[f.replace_with || id] || 0) + f.quantity;
     }
     const result = receipt(c, p);
-    check(
-      result.total <= (f.max_total ?? Infinity),
-      "This exceeds your requested spending limit.",
+    const limit = Math.min(
+      f.max_total ?? Infinity,
+      read(uid).chat.limit ?? Infinity,
     );
+    check(result.total <= limit, "This exceeds your requested spending limit.");
     sql("UPDATE users SET cart=? WHERE id=?").run(JSON.stringify(c), uid);
     invalidate(uid);
+    if (result.items.length && Number.isFinite(limit))
+      sql("UPDATE users SET chat=? WHERE id=?").run(
+        JSON.stringify({ limit }),
+        uid,
+      );
     return result;
   }
   const bill = receipt(c, p);

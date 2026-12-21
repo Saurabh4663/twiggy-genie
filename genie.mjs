@@ -18,7 +18,12 @@ export function respond(uid, text, call) {
       .toLowerCase()
       .replace(/[,](?=\d{3})/g, "")
       .replace(/biryanis/g, "biryani")
-      .replace(/teekha|tikka nahi|tikha/g, "spicy")
+      .replace(/(?:teekha|tikha) nahi|kam (?:teekha|tikha)/g, "mild")
+      .replace(/teekha|tikha/g, "spicy")
+      .replace(
+        /(?:peanut|dairy|milk|gluten|soy|egg)s? nahi/g,
+        (x) => "no " + x.split(" ")[0],
+      )
       .replace(/meetha/g, "dessert")
       .trim();
   const save = (state) =>
@@ -87,9 +92,26 @@ export function respond(uid, text, call) {
   if (/^(preview|checkout|show cart|view cart|place order|order now)/.test(t))
     return preview();
   if (/^(clear|empty|remove all)/.test(t)) {
+    invalidate(uid);
     for (const i of cart.items)
       call("update_cart", { dish_id: i.id, quantity: 0 });
     return "Cart cleared.";
+  }
+  const choice = t.match(
+    /^(?:add |order |the |option |number )*(first|second|third|1|2|3)(?: one| please)?[.!]?$/,
+  )?.[1];
+  if (choice && s.choices) {
+    const selected =
+      s.choices[
+        ({ first: 1, second: 2, third: 3 }[choice] || Number(choice)) - 1
+      ];
+    if (!selected) return "Which listed option would you like?";
+    call("add_to_cart", {
+      dish_id: selected,
+      quantity: s.portions || 1,
+      max_total: s.limit,
+    });
+    return preview();
   }
   const edit =
     /make (it|that)|change quantity|swap|replace|less spicy|remove|^double/.test(
@@ -219,6 +241,37 @@ export function respond(uid, text, call) {
   options.sort((a, b) => score(b) - score(a));
   const pick = options.find((d) => d.price * n <= remaining);
   if (!pick) {
+    if (
+      !edit &&
+      !cart.items.length &&
+      (food || cuisine) &&
+      !restaurant &&
+      !options.length
+    ) {
+      const alternatives = call("search_restaurants", {
+        ...f,
+        max_price: remaining / n,
+      }).restaurants;
+      const other = alternatives
+        .flatMap((r) => r.dishes)
+        .sort((a, b) => score(b) - score(a))[0];
+      if (other) {
+        save({ filters: f, limit, choices: [other.id], portions: n });
+        return (
+          "I couldn’t find a compatible " +
+          (food || cuisine) +
+          " match in " +
+          p.city +
+          ". Nothing added. Would you like " +
+          n +
+          " × " +
+          other.name +
+          " for ₹" +
+          other.price * n +
+          " instead? Reply 1 to preview."
+        );
+      }
+    }
     if (!options.length && n > 1)
       return (
         "No match for " +
@@ -245,13 +298,28 @@ export function respond(uid, text, call) {
     }
     return "I couldn’t find a match within your location, cart and dietary limits. Nothing added. Would you like a different dish?";
   }
-  if (/^(show|find|list|suggest|recommend|what)/.test(t))
+  if (/^(show|find|list|suggest|recommend|what)/.test(t)) {
+    const choices = options
+      .filter((d, i, a) => a.findIndex((x) => x.name === d.name) === i)
+      .slice(0, 3);
+    save({ filters: f, limit, choices: choices.map((d) => d.id) });
     return (
-      options
-        .slice(0, 3)
-        .map((d) => d.name + " · ₹" + d.price + " · " + d.eta_minutes + " min")
-        .join("\n") + "\nWhich would you like?"
+      choices
+        .map(
+          (d, i) =>
+            i +
+            1 +
+            ". " +
+            d.name +
+            " · ₹" +
+            d.price +
+            " · " +
+            d.eta_minutes +
+            " min",
+        )
+        .join("\n") + "\nWhich number would you like?"
     );
+  }
   if (edit)
     call("update_cart", {
       dish_id: item.id,

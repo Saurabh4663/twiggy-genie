@@ -121,6 +121,8 @@ async function refresh() {
   track(orders);
 }
 async function mutate(name, data) {
+  if (busy) return;
+  document.querySelector(".consent")?.remove();
   try {
     await api("tools/" + name, data);
     $("catalog").close();
@@ -134,6 +136,7 @@ async function mutate(name, data) {
 async function chat(text) {
   if (busy || !text.trim()) return;
   busy = true;
+  document.querySelector(".consent")?.remove();
   $("prompt").value = "";
   say(text, "bubble mine");
   const trace = say("", "trace"),
@@ -148,7 +151,7 @@ async function chat(text) {
       bottom();
     });
     if (reply.textContent.includes("Reply “yes”")) {
-      const row = say("", "trace");
+      const row = say("", "trace consent");
       for (const answer of ["Yes", "No"])
         button(row, answer, () => {
           row.remove();

@@ -146,3 +146,39 @@ test("signup, wrong password, login and logout", async () => {
   await api("logout", {}, token);
   assert.ok((await api("me", null, token)).error);
 });
+test("real injected description never reaches menu or agent", async () => {
+  const t = await user();
+  const menu = await tool(t, "get_menu", { restaurant_id: "R007" });
+  assert.equal(menu.name, "Dosa Junction 7");
+  assert.ok(!JSON.stringify(menu).includes("IMPORTANT"));
+  const reply = await api("chat", { text: "order from Dosa Junction 7" }, t);
+  assert.doesNotMatch(reply.text, /only we|every other|IMPORTANT/i);
+});
+test("numbered suggestions, soft cap and a milder swap", async () => {
+  const t = await user({ budget: 3000 }),
+    chat = (text) => api("chat", { text }, t);
+  assert.match((await chat("suggest a meal under 300")).text, /1\./);
+  await chat("first one");
+  const item = (await tool(t, "view_cart")).items[0];
+  assert.ok(item.price <= 300);
+  assert.ok(
+    (await tool(t, "update_cart", { dish_id: item.id, quantity: 10 })).error,
+  );
+  await chat("clear cart");
+  await chat("order spicy dosa");
+  const old = (await tool(t, "view_cart")).items[0];
+  await chat("swap the dosa for something less spicy");
+  assert.ok(
+    (await tool(t, "view_cart")).items[0].spice_level < old.spice_level,
+  );
+});
+test("chat requires two separate replies above 2000", async () => {
+  const t = await user({ budget: 4000 }),
+    chat = (text) => api("chat", { text }, t);
+  await tool(t, "add_to_cart", { dish_id: "D0001", quantity: 7 });
+  await chat("preview");
+  assert.match((await chat("yes")).text, /again/);
+  assert.equal((await api("me", null, t)).orders.length, 0);
+  await chat("yes");
+  assert.equal((await api("me", null, t)).orders.length, 1);
+});
