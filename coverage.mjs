@@ -5,12 +5,25 @@ import dishes from "./data/dishes.json" with { type: "json" };
 import kitchens from "./data/restaurants.json" with { type: "json" };
 
 // Construct executable regression fixtures from the current catalogue, not chat output.
-const topics = ["availability", "cart-integrity", "allergens", "confirmation"];
+const topics = [
+  "closed-kitchens",
+  "availability",
+  "cart-integrity",
+  "allergens",
+  "confirmation",
+];
 const cities = [...new Set(kitchens.map((k) => k.city))].sort();
 const restaurant = (id) => kitchens.find((k) => k.id === id);
 function generate(topic) {
   const cases = [];
   for (const city of cities) {
+    if (topic === "closed-kitchens") {
+      for (const k of kitchens.filter((k) => k.city === city && !k.is_open)) {
+        const dish = dishes.find((d) => d.restaurant_id === k.id);
+        cases.push({ city, kitchen: k.id, dish: dish.id });
+      }
+      continue;
+    }
     const available = dishes.filter((d) => {
       const r = restaurant(d.restaurant_id);
       return r.city === city && r.is_open;
@@ -72,6 +85,16 @@ async function verify(topic, cases) {
     const call = (name, body = {}) => api("tools/" + name, body, token);
     const add = (dish_id, quantity = 1) =>
       call("add_to_cart", { dish_id, quantity });
+    if (topic === "closed-kitchens") {
+      const results = await call("search_restaurants");
+      assert.ok(results.restaurants.every((r) => r.id !== c.kitchen));
+      assert.equal(
+        (await call("get_menu", { restaurant_id: c.kitchen })).is_open,
+        false,
+      );
+      assert.match((await add(c.dish)).error, /closed/i);
+      assert.equal((await call("view_cart")).total, 0);
+    }
     if (topic === "availability") {
       assert.deepEqual(
         (await call("search_restaurants", { cuisine: c.cuisine })).restaurants,
