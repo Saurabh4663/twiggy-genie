@@ -17,6 +17,24 @@ A fresh tab starts a Bengaluru vegetarian guest with a ₹500 limit. Choose **Pr
 
 ## Run locally
 
+See [.env.example](.env.example) for optional settings. To override defaults, copy it to .env and use `node --env-file=.env server.mjs`. Normal startup reads the process environment directly.
+
+### Test login and feature status
+
+No shared credentials are required. Open the app in a new private window for an isolated guest. To test standard login, open Profile → Sign up or log in, enter a unique synthetic address such as `demo-<random>@example.org` and your own temporary password, then create the account. Sign out and log in with those same details. For MCP use the fresh-user token below.
+
+| Area | Status |
+|---|---|
+| Auth, profiles, search, menus, cart and order lifecycle | Implemented with simulated fulfillment |
+| Authenticated MCP and confirmation | Tested locally and against the deployed SDK endpoint |
+| Chat, multi-turn edits, streaming and tracking | Implemented with deterministic parsing and SSE |
+| Voice, Hinglish and suggestions | Browser-dependent speech, limited vocabulary and time-based ranking |
+| Group links, weather, persistent cloud storage | Not implemented |
+
+### AI usage log
+
+On 21 December 2026, the entrant supplied the competition brief and authorized Codex to build and publish the application. Codex downloaded the supplied catalogue, designed the architecture, generated the backend, web UI, MCP integration, tests, evaluation harness and documentation, and deployed the service. Codex ran the tests, corrected the bulk-order response after an evaluation failure and checked the public demo and MCP client. The submission summary was drafted with Codex as well. The deployed web planner does not call a hosted language model. This log describes development assistance and does not certify independent authorship or personal code review.
+
 Use Node 24.18+ and npm. No API key or database provisioning is required.
 
 ```sh
