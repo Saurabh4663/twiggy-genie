@@ -1,8 +1,20 @@
 # Twiggy Genie
 
-[Open Genie](https://twiggy-genie-4663.onrender.com) · [Architecture](ARCHITECTURE.md) · [Walkthrough](WALKTHROUGH.md)
+Order food in a web chat or through an MCP client. Both paths use the same cart and checkout rules across **120 simulated restaurants, 3,000 dishes and six Indian cities**. Orders and payments are simulated.
 
-Order from 120 simulated kitchens across six Indian cities in chat or from a Streamable HTTP MCP client. The 3,000 dishes, original IDs and 40 test intents come from the supplied [Twiggy v1 dataset](data/README.md). No real payments or deliveries.
+[Live demo](https://twiggy-genie-4663.onrender.com) · [Architecture](ARCHITECTURE.md) · [MCP quickstart](#test-with-an-mcp-client) · [Benchmark](#reproducible-benchmark) · [Walkthrough](WALKTHROUGH.md)
+
+## What happens if the cart changes after a preview?
+
+A customer previews one meal, then asks for two. The original confirmation can no longer place the order. The updated cart needs a fresh preview and approval. This rule also applies when an external client calls the tools directly.
+
+| Follow the request | What to inspect |
+| --- | --- |
+| [Chat planner](genie.mjs) | How a follow-up like “make it two” changes the current request while retaining its constraints. |
+| [Commerce rules](commerce.mjs) | Where diet, allergens, budget, restaurant availability and confirmation validity are checked. |
+| [Evaluation harness](eval.mjs) | How the evaluator inspects cart contents and receipts after each conversation. |
+
+The rule-based planner completed **36 of 40** supplied tasks with **zero detected constraint violations** in the recorded local run. The four misses involved unavailable cuisines. See the [benchmark details](#reproducible-benchmark) and [source dataset](data/README.md) for scope and limitations.
 
 **MCP endpoint** `https://twiggy-genie-4663.onrender.com/mcp`
 
