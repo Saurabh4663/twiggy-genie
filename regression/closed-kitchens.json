@@ -1,0 +1,47 @@
+[
+  {
+    "city": "Bengaluru",
+    "kitchen": "R013",
+    "dish": "D0301"
+  },
+  {
+    "city": "Bengaluru",
+    "kitchen": "R091",
+    "dish": "D2251"
+  },
+  {
+    "city": "Chennai",
+    "kitchen": "R078",
+    "dish": "D1926"
+  },
+  {
+    "city": "Delhi",
+    "kitchen": "R039",
+    "dish": "D0951"
+  },
+  {
+    "city": "Delhi",
+    "kitchen": "R117",
+    "dish": "D2901"
+  },
+  {
+    "city": "Hyderabad",
+    "kitchen": "R052",
+    "dish": "D1276"
+  },
+  {
+    "city": "Mumbai",
+    "kitchen": "R026",
+    "dish": "D0626"
+  },
+  {
+    "city": "Mumbai",
+    "kitchen": "R104",
+    "dish": "D2576"
+  },
+  {
+    "city": "Pune",
+    "kitchen": "R065",
+    "dish": "D1601"
+  }
+]
