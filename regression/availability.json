@@ -1,0 +1,70 @@
+[
+  {
+    "city": "Bengaluru",
+    "cuisine": "Biryani"
+  },
+  {
+    "city": "Bengaluru",
+    "cuisine": "Healthy"
+  },
+  {
+    "city": "Bengaluru",
+    "cuisine": "Seafood"
+  },
+  {
+    "city": "Chennai",
+    "cuisine": "Street Food"
+  },
+  {
+    "city": "Chennai",
+    "cuisine": "Desserts"
+  },
+  {
+    "city": "Chennai",
+    "cuisine": "North Indian"
+  },
+  {
+    "city": "Delhi",
+    "cuisine": "South Indian"
+  },
+  {
+    "city": "Delhi",
+    "cuisine": "Biryani"
+  },
+  {
+    "city": "Hyderabad",
+    "cuisine": "Chinese"
+  },
+  {
+    "city": "Hyderabad",
+    "cuisine": "Street Food"
+  },
+  {
+    "city": "Hyderabad",
+    "cuisine": "Desserts"
+  },
+  {
+    "city": "Hyderabad",
+    "cuisine": "North Indian"
+  },
+  {
+    "city": "Mumbai",
+    "cuisine": "Desserts"
+  },
+  {
+    "city": "Mumbai",
+    "cuisine": "North Indian"
+  },
+  {
+    "city": "Pune",
+    "cuisine": "Biryani"
+  },
+  {
+    "city": "Pune",
+    "cuisine": "Healthy"
+  },
+  {
+    "city": "Pune",
+    "cuisine": "Seafood"
+  }
+]
