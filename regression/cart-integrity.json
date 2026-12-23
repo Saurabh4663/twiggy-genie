@@ -1,0 +1,44 @@
+[
+  {
+    "city": "Bengaluru",
+    "first": "D0001",
+    "second": "D0002",
+    "outside": "D0151",
+    "budget": 629
+  },
+  {
+    "city": "Chennai",
+    "first": "D0126",
+    "second": "D0127",
+    "outside": "D0276",
+    "budget": 743
+  },
+  {
+    "city": "Delhi",
+    "first": "D0051",
+    "second": "D0052",
+    "outside": "D0201",
+    "budget": 462
+  },
+  {
+    "city": "Hyderabad",
+    "first": "D0076",
+    "second": "D0077",
+    "outside": "D0226",
+    "budget": 629
+  },
+  {
+    "city": "Mumbai",
+    "first": "D0027",
+    "second": "D0026",
+    "outside": "D0176",
+    "budget": 613
+  },
+  {
+    "city": "Pune",
+    "first": "D0101",
+    "second": "D0102",
+    "outside": "D0251",
+    "budget": 314
+  }
+]
