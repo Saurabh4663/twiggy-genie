@@ -1,0 +1,197 @@
+[
+  {
+    "city": "Bengaluru",
+    "allergen": "gluten",
+    "blocked": "D0003"
+  },
+  {
+    "city": "Bengaluru",
+    "allergen": "tree_nut",
+    "blocked": "D0003"
+  },
+  {
+    "city": "Bengaluru",
+    "allergen": "peanut",
+    "blocked": "D0010"
+  },
+  {
+    "city": "Bengaluru",
+    "allergen": "dairy",
+    "blocked": "D0151"
+  },
+  {
+    "city": "Bengaluru",
+    "allergen": "egg",
+    "blocked": "D0159"
+  },
+  {
+    "city": "Bengaluru",
+    "allergen": "soy",
+    "blocked": "D0451"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "dairy",
+    "blocked": "D0127"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "tree_nut",
+    "blocked": "D0137"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "egg",
+    "blocked": "D0278"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "gluten",
+    "blocked": "D0427"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "peanut",
+    "blocked": "D0428"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "shellfish",
+    "blocked": "D0576"
+  },
+  {
+    "city": "Chennai",
+    "allergen": "soy",
+    "blocked": "D2976"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "gluten",
+    "blocked": "D0051"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "soy",
+    "blocked": "D0051"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "peanut",
+    "blocked": "D0052"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "dairy",
+    "blocked": "D0053"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "egg",
+    "blocked": "D0056"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "shellfish",
+    "blocked": "D0353"
+  },
+  {
+    "city": "Delhi",
+    "allergen": "tree_nut",
+    "blocked": "D1405"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "dairy",
+    "blocked": "D0076"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "tree_nut",
+    "blocked": "D0076"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "egg",
+    "blocked": "D0077"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "gluten",
+    "blocked": "D0228"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "peanut",
+    "blocked": "D0229"
+  },
+  {
+    "city": "Hyderabad",
+    "allergen": "shellfish",
+    "blocked": "D0377"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "peanut",
+    "blocked": "D0031"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "gluten",
+    "blocked": "D0033"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "tree_nut",
+    "blocked": "D0033"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "egg",
+    "blocked": "D0177"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "dairy",
+    "blocked": "D0182"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "shellfish",
+    "blocked": "D0778"
+  },
+  {
+    "city": "Mumbai",
+    "allergen": "soy",
+    "blocked": "D2276"
+  },
+  {
+    "city": "Pune",
+    "allergen": "gluten",
+    "blocked": "D0101"
+  },
+  {
+    "city": "Pune",
+    "allergen": "dairy",
+    "blocked": "D0101"
+  },
+  {
+    "city": "Pune",
+    "allergen": "peanut",
+    "blocked": "D0102"
+  },
+  {
+    "city": "Pune",
+    "allergen": "egg",
+    "blocked": "D0114"
+  },
+  {
+    "city": "Pune",
+    "allergen": "soy",
+    "blocked": "D0251"
+  },
+  {
+    "city": "Pune",
+    "allergen": "tree_nut",
+    "blocked": "D0552"
+  }
+]
