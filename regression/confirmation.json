@@ -1,0 +1,38 @@
+[
+  {
+    "city": "Bengaluru",
+    "dish": "D0001",
+    "quantity": 6,
+    "total": 2058
+  },
+  {
+    "city": "Chennai",
+    "dish": "D0126",
+    "quantity": 5,
+    "total": 2025
+  },
+  {
+    "city": "Delhi",
+    "dish": "D0051",
+    "quantity": 9,
+    "total": 2079
+  },
+  {
+    "city": "Hyderabad",
+    "dish": "D0076",
+    "quantity": 6,
+    "total": 2058
+  },
+  {
+    "city": "Mumbai",
+    "dish": "D0027",
+    "quantity": 6,
+    "total": 2046
+  },
+  {
+    "city": "Pune",
+    "dish": "D0101",
+    "quantity": 14,
+    "total": 2002
+  }
+]
